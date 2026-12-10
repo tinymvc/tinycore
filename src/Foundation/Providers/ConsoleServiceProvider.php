@@ -127,6 +127,10 @@ class ConsoleServiceProvider extends ServiceProvider
             ->description('Run database seeders')
             ->help('Usage: db:seed [name] [--class=name] [--force]');
 
+        $commands->addCommand('db:wipe', [Migration::class, 'wipe'])
+            ->description('Wipe the database')
+            ->help('Usage: db:wipe [--force]');
+
         // Add the key:generate command
         $commands->addCommand('key:generate', [PrimaryCommandsHandler::class, 'generateAppKey'])
             ->description('Generate a new encryption key')

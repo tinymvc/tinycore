@@ -424,6 +424,32 @@ class Migration implements MigrationContract
     }
 
     /**
+     * Wipe the database.
+     *
+     * @param array $args
+     * @return void
+     */
+    public function wipe(array $args = []): void
+    {
+        if (!$this->confirmToProceed($args, 'wipe the database')) {
+            return;
+        }
+
+        Prompt::info('Wiping database.');
+
+        $this->runMigration(static function (): void {
+            DB::getPdo()->exec('SET FOREIGN_KEY_CHECKS=0;');
+            $tables = DB::getPdo()->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
+            foreach ($tables as $table) {
+                DB::getPdo()->exec("DROP TABLE IF EXISTS `{$table}`;");
+            }
+            DB::getPdo()->exec('SET FOREIGN_KEY_CHECKS=1;');
+        });
+
+        Prompt::message('Database wiped successfully.', 'success');
+    }
+
+    /**
      * Resolve which applied migrations should be rolled back based on CLI options.
      *
      * @param array<string, mixed> $args

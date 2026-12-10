@@ -99,6 +99,19 @@ class Schema implements SchemaContract
     }
 
     /**
+     * Get the wrapper instance from the grammar.
+     *
+     * This method retrieves the Wrapper instance from the current Grammar,
+     * which is responsible for wrapping table and column names in SQL queries.
+     *
+     * @return Wrapper The Wrapper instance.
+     */
+    public static function getWrapper(): Wrapper
+    {
+        return self::getGrammar()->getWrapper();
+    }
+
+    /**
      * Rename a table.
      *
      * @param string $from The current table name.
