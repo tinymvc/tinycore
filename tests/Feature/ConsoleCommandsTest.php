@@ -429,10 +429,10 @@ final class ConsoleCommandsTest extends FrameworkTestCase
         $this->assertSame([], glob($this->storagePath . '/storage/framework/views/*.php') ?: []);
         $this->assertNotSame("APP_NAME=TestApp\nAPP_KEY=0123456789abcdef0123456789abcdef\n", file_get_contents($this->storagePath . '/.env'));
 
-        // Application::handleCommand() returns the command exit code and `test` / `db:wipe` are not registered.
+        // Application::handleCommand() returns the command exit code, `test` is not registered, and `db:wipe` is registered.
         $this->app->withConsoleServices()->boot();
         $this->assertFalse(app(\Spark\Console\Commands::class)->hasCommand('test'));
-        $this->assertFalse(app(\Spark\Console\Commands::class)->hasCommand('db:wipe'));
+        $this->assertTrue(app(\Spark\Console\Commands::class)->hasCommand('db:wipe'));
         $GLOBALS['argv'] = ['spark', 'about'];
         ob_start();
         try {
